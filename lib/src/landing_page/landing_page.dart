@@ -46,6 +46,31 @@ class HeroSection extends StatelessWidget {
                   color: Colors.blue,
                 ),
               ),
+              const SizedBox(height: 8), // Reduced spacing
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  Icon(Icons.apple, color: Colors.black87),
+                  SizedBox(width: 4),
+                  Text(
+                    'iOS',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  SizedBox(width: 20),
+                  Icon(Icons.android, color: Colors.black87),
+                  SizedBox(width: 4),
+                  Text(
+                    'Android',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.black87,
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 20),
               const Text(
                 'Connect with your inner wisdom through mindful reflection',
@@ -56,7 +81,6 @@ class HeroSection extends StatelessWidget {
                   color: Colors.black87,
                 ),
               ),
-              // Learn More button removed
             ],
           ),
         ),
@@ -285,9 +309,9 @@ class TestimonialsSection extends StatelessWidget {
               color: Colors.blue.shade50,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Column(
+            child: Column(
               children: [
-                Text(
+                const Text(
                   'In Development',
                   style: TextStyle(
                     fontSize: 20,
@@ -295,14 +319,23 @@ class TestimonialsSection extends StatelessWidget {
                     color: Colors.blue,
                   ),
                 ),
-                SizedBox(height: 10),
-                Text(
+                const SizedBox(height: 10),
+                const Text(
                   'Felt Sense is currently in active development. We\'re working with psychology professionals to ensure our app delivers real value for emotional awareness and mindfulness.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
-                    color: Colors
-                        .black87, // Darker text color for better readability
+                    color: Colors.black87,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                const Text(
+                  'Coming soon to iOS and Android devices',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.blue,
                   ),
                 ),
               ],
