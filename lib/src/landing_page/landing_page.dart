@@ -93,7 +93,9 @@ class FeaturesSection extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 60, horizontal: 24),
+      color: Colors.black87,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const Text(
             'Features',
@@ -120,17 +122,19 @@ class FeaturesSection extends StatelessWidget {
                 );
               } else {
                 // Mobile layout
-                return Column(
-                  children: features
-                      .map((feature) => Padding(
-                            padding: const EdgeInsets.only(bottom: 30),
-                            child: FeatureCard(
-                              icon: feature['icon'] as IconData,
-                              title: feature['title'] as String,
-                              description: feature['description'] as String,
-                            ),
-                          ))
-                      .toList(),
+                return Center(
+                  child: Column(
+                    children: features
+                        .map((feature) => Padding(
+                              padding: const EdgeInsets.only(bottom: 30),
+                              child: FeatureCard(
+                                icon: feature['icon'] as IconData,
+                                title: feature['title'] as String,
+                                description: feature['description'] as String,
+                              ),
+                            ))
+                        .toList(),
+                  ),
                 );
               }
             },
