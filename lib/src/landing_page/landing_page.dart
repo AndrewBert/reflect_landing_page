@@ -97,7 +97,11 @@ class FeaturesSection extends StatelessWidget {
         children: [
           const Text(
             'Features',
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
           ),
           const SizedBox(height: 50),
           LayoutBuilder(
@@ -178,6 +182,7 @@ class FeatureCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
+              color: Colors.black87, // Darker text color
             ),
           ),
           const SizedBox(height: 10),
@@ -222,7 +227,11 @@ class TestimonialsSection extends StatelessWidget {
         children: [
           const Text(
             'Our Approach',
-            style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.bold,
+              color: Colors.black87, // Darker text color
+            ),
           ),
           const SizedBox(height: 20),
           const Text(
@@ -286,7 +295,11 @@ class TestimonialsSection extends StatelessWidget {
                 Text(
                   'Felt Sense is currently in active development. We\'re working with psychology professionals to ensure our app delivers real value for emotional awareness and mindfulness.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 16),
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors
+                        .black87, // Darker text color for better readability
+                  ),
                 ),
               ],
             ),
@@ -338,6 +351,7 @@ class ApproachCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
+              color: Colors.black87, // Darker text color
             ),
           ),
           const SizedBox(height: 10),
@@ -493,12 +507,19 @@ class _CallToActionSectionState extends State<CallToActionSection> {
                         style: ElevatedButton.styleFrom(
                           minimumSize: const Size.fromHeight(50),
                           backgroundColor: Colors.blue.shade700,
+                          foregroundColor: Colors.white,
+                          textStyle: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.5,
+                          ),
                           shape: const RoundedRectangleBorder(
                             borderRadius: BorderRadius.only(
                               bottomLeft: Radius.circular(4),
                               bottomRight: Radius.circular(4),
                             ),
                           ),
+                          elevation: 2,
                         ),
                         onPressed: _isLoading ? null : _submitEmail,
                         child: _isLoading
@@ -510,10 +531,7 @@ class _CallToActionSectionState extends State<CallToActionSection> {
                                   strokeWidth: 2,
                                 ),
                               )
-                            : const Text(
-                                'Get Early Access',
-                                style: TextStyle(fontSize: 16),
-                              ),
+                            : const Text('Get Early Access'),
                       ),
                     ],
                   ),
