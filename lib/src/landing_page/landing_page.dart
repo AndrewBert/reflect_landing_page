@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class LandingPage extends StatelessWidget {
   const LandingPage({super.key});
@@ -369,11 +370,15 @@ class _CallToActionSectionState extends State<CallToActionSection> {
     });
 
     try {
-      // Simulate network delay
-      await Future.delayed(const Duration(seconds: 1));
+      // Get a reference to the early_access_emails collection
+      final CollectionReference earlyAccessCollection =
+          FirebaseFirestore.instance.collection('early_access_emails');
 
-      // Here you would normally call your API to store the email
-      // For example: await YourApiService.subscribeEmail(_emailController.text);
+      // Add a document with email and timestamp
+      await earlyAccessCollection.add({
+        'email': _emailController.text.trim(),
+        'timestamp': FieldValue.serverTimestamp(),
+      });
 
       setState(() {
         _isLoading = false;
@@ -384,6 +389,7 @@ class _CallToActionSectionState extends State<CallToActionSection> {
       setState(() {
         _isLoading = false;
         _errorMessage = 'Failed to submit email. Please try again.';
+        print('Error saving email to Firestore: $e');
       });
     }
   }
