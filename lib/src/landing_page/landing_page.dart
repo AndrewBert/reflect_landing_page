@@ -478,18 +478,25 @@ class _CallToActionSectionState extends State<CallToActionSection> {
                     children: [
                       TextFormField(
                         controller: _emailController,
-                        decoration: const InputDecoration(
+                        style: const TextStyle(
+                          color: Colors.black87, // Darker text color for input
+                          fontSize: 16,
+                        ),
+                        decoration: InputDecoration(
                           hintText: 'Your email address',
+                          hintStyle: TextStyle(
+                            color: Colors.grey.shade600, // Darker hint text
+                          ),
                           filled: true,
                           fillColor: Colors.white,
-                          border: OutlineInputBorder(
+                          border: const OutlineInputBorder(
                             borderRadius: BorderRadius.only(
                               topLeft: Radius.circular(4),
                               topRight: Radius.circular(4),
                             ),
                             borderSide: BorderSide.none,
                           ),
-                          contentPadding: EdgeInsets.all(16),
+                          contentPadding: const EdgeInsets.all(16),
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
