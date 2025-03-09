@@ -1,1 +1,22 @@
-{"flutter":{"platforms":{"dart":{"lib/firebase_options.dart":{"projectId":"felt-sense-landing-page","configurations":{"web":"1:522118194446:web:b5eaaf9fdb445ce32b235f"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "felt-sense-landing-page",
+          "configurations": {
+            "web": "1:522118194446:web:b5eaaf9fdb445ce32b235f"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
