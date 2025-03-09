@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class LandingPage extends StatelessWidget {
-  const LandingPage({Key? key}) : super(key: key);
+  const LandingPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class LandingPage extends StatelessWidget {
 }
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({Key? key}) : super(key: key);
+  const HeroSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +65,7 @@ class HeroSection extends StatelessWidget {
 }
 
 class FeaturesSection extends StatelessWidget {
-  const FeaturesSection({Key? key}) : super(key: key);
+  const FeaturesSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -142,11 +142,11 @@ class FeatureCard extends StatelessWidget {
   final String description;
 
   const FeatureCard({
-    Key? key,
+    super.key,
     required this.icon,
     required this.title,
     required this.description,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -195,7 +195,7 @@ class FeatureCard extends StatelessWidget {
 }
 
 class TestimonialsSection extends StatelessWidget {
-  const TestimonialsSection({Key? key}) : super(key: key);
+  const TestimonialsSection({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -275,11 +275,11 @@ class TestimonialCard extends StatelessWidget {
   final String role;
 
   const TestimonialCard({
-    Key? key,
+    super.key,
     required this.quote,
     required this.author,
     required this.role,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -335,7 +335,7 @@ class TestimonialCard extends StatelessWidget {
 }
 
 class CallToActionSection extends StatefulWidget {
-  const CallToActionSection({Key? key}) : super(key: key);
+  const CallToActionSection({super.key});
 
   @override
   State<CallToActionSection> createState() => _CallToActionSectionState();
@@ -400,7 +400,7 @@ class _CallToActionSectionState extends State<CallToActionSection> {
         ),
       ),
       child: Center(
-        child: Container(
+        child: SizedBox(
           width: 600,
           child: Column(
             children: [
@@ -536,7 +536,7 @@ class _CallToActionSectionState extends State<CallToActionSection> {
 }
 
 class FooterSection extends StatelessWidget {
-  const FooterSection({Key? key}) : super(key: key);
+  const FooterSection({super.key});
 
   @override
   Widget build(BuildContext context) {
