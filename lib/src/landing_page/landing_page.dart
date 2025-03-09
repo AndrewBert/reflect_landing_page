@@ -200,17 +200,18 @@ class TestimonialsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final testimonials = [
+    final approaches = [
       {
-        'quote': 'Felt Sense has transformed how I understand my emotions.',
-        'author': 'Sarah J.',
-        'role': 'Mindfulness Practitioner'
+        'icon': Icons.psychology_outlined,
+        'title': 'Research-Based',
+        'description':
+            'We\'re developing Felt Sense based on established psychological principles and mindfulness practices, with a focus on emotional intelligence.'
       },
       {
-        'quote':
-            'Finally, an app that helps me make sense of my feelings in real-time.',
-        'author': 'Michael T.',
-        'role': 'Therapist'
+        'icon': Icons.insert_emoticon_outlined,
+        'title': 'Human-Centered Design',
+        'description':
+            'Our approach prioritizes user experience and accessibility, ensuring the app is intuitive and helpful for people at all stages of their emotional awareness journey.'
       },
     ];
 
@@ -220,12 +221,12 @@ class TestimonialsSection extends StatelessWidget {
       child: Column(
         children: [
           const Text(
-            'Why Choose Felt Sense?',
+            'Our Approach',
             style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 20),
           const Text(
-            'Developed with insights from psychology and mindfulness practices',
+            'Currently in development with a focus on quality and effectiveness',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 18,
@@ -239,24 +240,24 @@ class TestimonialsSection extends StatelessWidget {
                 // Desktop layout
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: testimonials
-                      .map((testimonial) => TestimonialCard(
-                            quote: testimonial['quote'] as String,
-                            author: testimonial['author'] as String,
-                            role: testimonial['role'] as String,
+                  children: approaches
+                      .map((approach) => ApproachCard(
+                            icon: approach['icon'] as IconData,
+                            title: approach['title'] as String,
+                            description: approach['description'] as String,
                           ))
                       .toList(),
                 );
               } else {
                 // Mobile layout
                 return Column(
-                  children: testimonials
-                      .map((testimonial) => Padding(
+                  children: approaches
+                      .map((approach) => Padding(
                             padding: const EdgeInsets.only(bottom: 30),
-                            child: TestimonialCard(
-                              quote: testimonial['quote'] as String,
-                              author: testimonial['author'] as String,
-                              role: testimonial['role'] as String,
+                            child: ApproachCard(
+                              icon: approach['icon'] as IconData,
+                              title: approach['title'] as String,
+                              description: approach['description'] as String,
                             ),
                           ))
                       .toList(),
@@ -264,22 +265,48 @@ class TestimonialsSection extends StatelessWidget {
               }
             },
           ),
+          const SizedBox(height: 40),
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.blue.shade50,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: const Column(
+              children: [
+                Text(
+                  'In Development',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.blue,
+                  ),
+                ),
+                SizedBox(height: 10),
+                Text(
+                  'Felt Sense is currently in active development. We\'re working with psychology professionals to ensure our app delivers real value for emotional awareness and mindfulness.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-class TestimonialCard extends StatelessWidget {
-  final String quote;
-  final String author;
-  final String role;
+class ApproachCard extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String description;
 
-  const TestimonialCard({
+  const ApproachCard({
     super.key,
-    required this.quote,
-    required this.author,
-    required this.role,
+    required this.icon,
+    required this.title,
+    required this.description,
   });
 
   @override
@@ -300,33 +327,26 @@ class TestimonialCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const Icon(
-            Icons.format_quote,
-            color: Colors.blue,
+          Icon(
+            icon,
             size: 40,
+            color: Colors.blue,
           ),
           const SizedBox(height: 16),
           Text(
-            quote,
-            textAlign: TextAlign.center,
+            title,
             style: const TextStyle(
-              fontSize: 18,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            author,
-            style: const TextStyle(
+              fontSize: 20,
               fontWeight: FontWeight.bold,
-              fontSize: 16,
             ),
           ),
+          const SizedBox(height: 10),
           Text(
-            role,
+            description,
+            textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.grey.shade600,
-              fontSize: 14,
+              color: Colors.grey.shade700,
+              fontSize: 16,
             ),
           ),
         ],
